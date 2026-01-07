@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini WhatsApp</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-body">
+
+    <div class="login-wrapper">
+
+        <!-- LEFT SIDE (Branding) -->
+        <div class="login-left">
+            <h1>Mini WhatsApp</h1>
+            <p>Fast • Secure • Simple Messaging</p>
+
+            <div class="chat-preview">
+                <div class="bubble left">Hi 👋</div>
+                <div class="bubble right">Hello! 😊</div>
+                <div class="bubble left">Ready to chat?</div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE (Login) -->
+        <div class="login-right">
+            <h2>Enter Chat</h2>
+            <form action="/chats" method="GET">
+                <input 
+                    type="text" 
+                    placeholder="Enter your username"
+                    required
+                />
+                <button type="submit">Start Chatting</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>

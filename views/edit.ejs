@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Chat | Mini WhatsApp</title>
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body class="login-body">
+
+    <div class="edit-chat-container">
+
+        <h2>Edit Message</h2>
+        <p class="chat-info">
+            From <b><%= chat.from %></b> to <b><%= chat.to %></b>
+        </p>
+
+        <form method="POST" action="/chats/<%= chat._id %>?_method=PUT">
+            <textarea name="msg" rows="6" required><%= chat.msg %></textarea>
+
+            <div class="edit-actions">
+                <button type="submit" class="save-btn">Save Changes</button>
+                <a href="/chats" class="cancel-btn">Cancel</a>
+            </div>
+        </form>
+
+    </div>
+
+</body>
+</html>

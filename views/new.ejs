@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Chat | Mini WhatsApp</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-body">
+
+    <div class="new-chat-container">
+
+        <h2>Create New Chat</h2>
+        <p class="tagline">Send a message to your friend instantly!</p>
+
+        <form action="/chats" method="POST">
+            <input type="text" name="from" placeholder="Your name" required>
+            
+            <input type="text" name="to" placeholder="Receiver's name" required>
+        
+            <textarea id="msgBox" name="msg" rows="6" placeholder="Type your message..." required></textarea>
+
+
+            <button type="button" class="ai-btn" id="aiBtn">
+           ✨ Improve with AI
+            </button>
+            <br></br>
+            <button type="submit">Send Chat</button>
+        </form>
+
+        <div class="back-home">
+            <a href="/chats">&larr; Back to Chats</a>
+        </div>
+
+    </div>
+
+    <script>
+document.getElementById("aiBtn").addEventListener("click", function () {
+
+    let msgBox = document.getElementById("msgBox");
+    let text = msgBox.value.trim();
+
+    if (text === "") {
+        alert("Please write a message first");
+        return;
+    }
+
+    // Simple AI-style improvements
+    let improved = text
+        .toLowerCase()
+        .replace(/(^\w|\.\s*\w)/g, m => m.toUpperCase())
+        .replace("u ", "you ")
+        .replace("pls", "please")
+        .replace("plz", "please");
+
+    improved =
+        "Hello, " +
+        improved +
+        ". Please let me know if you need anything else. Thank you.";
+
+    msgBox.value = improved;
+});
+</script>
+
+
+</body>
+</html>
